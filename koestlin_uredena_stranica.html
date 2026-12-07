@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Koestlin – tvornica keksa i vafla od 1905. godine.">
+  <title>Koestlin | Okus tradicije</title>
+  <style>
+    :root {
+      --red: #c8202d;
+      --dark: #252525;
+      --cream: #faf7f1;
+      --muted: #777;
+      --white: #fff;
+      --shadow: 0 12px 35px rgba(0,0,0,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--dark); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .topbar { background: var(--dark); color: #eee; padding: 8px 6%; font-size: 12px; text-align: right; letter-spacing: .08em; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.97); box-shadow: 0 2px 14px rgba(0,0,0,.07); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 12px 6%; }
+    .logo { font-family: Georgia, serif; font-weight: 800; font-size: 30px; letter-spacing: .08em; color: var(--red); }
+    .logo span { display: block; color: #555; font: 9px Arial,sans-serif; letter-spacing: .22em; text-align: center; margin-top: -5px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 13px; font-weight: 700; text-transform: uppercase; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--red); }
+    .menu-btn { display: none; border: 0; background: none; font-size: 26px; cursor: pointer; }
+    .hero { position: relative; min-height: 590px; height: min(74vh, 760px); overflow: hidden; background: #333; color: white; }
+    .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; background-size: cover; background-position: center; display: flex; align-items: center; }
+    .slide.active { opacity: 1; }
+    .slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.72), rgba(0,0,0,.12)); }
+    .slide-content { position: relative; z-index: 1; max-width: 720px; padding: 50px 9%; }
+    .eyebrow { color: #ffd9a8; font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+    .slide h1 { font: 700 clamp(38px, 5vw, 68px)/1.08 Georgia,serif; margin: 18px 0; }
+    .slide p { max-width: 520px; font-size: 17px; color: #f3f3f3; }
+    .btn { display: inline-block; margin-top: 18px; padding: 13px 24px; background: var(--red); color: white; border-radius: 2px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; transition: background .2s, transform .2s; }
+    .btn:hover { background: #a91622; transform: translateY(-2px); }
+    .slider-controls { position: absolute; z-index: 3; left: 9%; bottom: 35px; display: flex; align-items: center; gap: 12px; }
+    .dot { width: 10px; height: 10px; border: 1px solid white; border-radius: 50%; background: transparent; cursor: pointer; padding: 0; }
+    .dot.active { background: white; }
+    .slider-arrow { position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); border: 1px solid rgba(255,255,255,.65); background: rgba(0,0,0,.2); color: white; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; font-size: 22px; }
+    .prev { left: 22px; } .next { right: 22px; }
+    section { padding: 82px 7%; }
+    .section-heading { text-align: center; max-width: 700px; margin: 0 auto 42px; }
+    .section-heading .eyebrow { color: var(--red); }
+    .section-heading h2 { font: 700 clamp(30px, 4vw, 44px)/1.15 Georgia,serif; margin: 12px 0; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .intro { background: var(--cream); }
+    .intro-grid { max-width: 1100px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+    .intro-image { min-height: 370px; border-radius: 4px; background: url('https://www.koestlin.hr/img/slider/Tea-Napolitanke-Naslovnica.jpg') center/cover; box-shadow: var(--shadow); }
+    .intro-copy h2 { font: 700 40px/1.15 Georgia,serif; margin: 12px 0 20px; }
+    .intro-copy p { color: #666; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 28px; }
+    .stat { border-left: 3px solid var(--red); padding-left: 13px; }
+    .stat strong { display: block; color: var(--red); font: 700 26px Georgia,serif; }
+    .stat span { color: #777; font-size: 12px; }
+    .products { background: white; }
+    .product-grid { max-width: 1100px; margin: auto; display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .product-card { background: var(--cream); padding: 28px; text-align: center; border-radius: 4px; transition: transform .25s, box-shadow .25s; }
+    .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .product-art { height: 175px; display: grid; place-items: center; margin-bottom: 15px; background: radial-gradient(circle, #fff 0 42%, #f1e7d8 43% 100%); border-radius: 3px; }
+    .product-art span { font: 700 25px Georgia,serif; color: var(--red); border: 2px solid var(--red); padding: 12px 18px; transform: rotate(-5deg); }
+    .product-card h3 { font: 700 23px Georgia,serif; margin: 12px 0 6px; }
+    .product-card p { color: #777; font-size: 14px; margin: 0; }
+    .facts { background: #292929; color: white; padding-top: 70px; padding-bottom: 70px; }
+    .facts .section-heading h2 { color: white; }
+    .facts-grid { max-width: 1100px; margin: auto; display: grid; grid-template-columns: repeat(3,1fr); gap: 25px; }
+    .fact { border-top: 1px solid #666; padding-top: 22px; }
+    .fact strong { display: block; color: #f3b77b; font: 700 34px Georgia,serif; margin-bottom: 8px; }
+    .fact p { color: #ccc; margin: 0; }
+    .news { background: var(--cream); }
+    .news-grid { max-width: 1100px; margin: auto; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 20px; }
+    .news-card { min-height: 240px; position: relative; overflow: hidden; background-size: cover; background-position: center; border-radius: 3px; color: white; display: flex; align-items: end; }
+    .news-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent,rgba(0,0,0,.78)); }
+    .news-card div { position: relative; padding: 22px; }
+    .news-card h3 { font: 700 22px Georgia,serif; margin: 0 0 5px; }
+    .news-card span { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; }
+    .contact { background: white; }
+    .contact-grid { max-width: 1000px; margin: auto; display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; text-align: center; }
+    .contact-item { padding: 25px 15px; background: var(--cream); }
+    .contact-item .symbol { font-size: 28px; color: var(--red); }
+    .contact-item h3 { font: 700 20px Georgia,serif; margin: 8px 0; }
+    .contact-item a { color: var(--red); font-size: 14px; }
+    footer { background: #202020; color: #bbb; padding: 40px 7%; text-align: center; font-size: 13px; }
+    footer .logo { margin-bottom: 15px; }
+    footer p { margin: 5px; }
+    @media (max-width: 800px) {
+      .nav { min-height: 70px; }
+      .menu-btn { display: block; color: var(--dark); }
+      .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; background: white; padding: 20px 7%; flex-direction: column; align-items: flex-start; gap: 18px; box-shadow: 0 8px 12px rgba(0,0,0,.08); }
+      .nav-links.open { display: flex; }
+      .hero { min-height: 540px; height: 70vh; }
+      .slide-content { padding: 40px 10%; }
+      .intro-grid { grid-template-columns: 1fr; gap: 28px; }
+      .intro-image { min-height: 280px; order: 2; }
+      .product-grid, .facts-grid { grid-template-columns: 1fr 1fr; }
+      .news-grid { grid-template-columns: 1fr 1fr; }
+      .news-card:first-child { grid-column: span 2; }
+    }
+    @media (max-width: 520px) {
+      section { padding: 60px 6%; }
+      .product-grid, .facts-grid, .news-grid, .contact-grid { grid-template-columns: 1fr; }
+      .news-card:first-child { grid-column: auto; }
+      .stats { gap: 8px; }
+      .stat strong { font-size: 21px; }
+      .slider-arrow { width: 36px; height: 36px; }
+      .prev { left: 10px; } .next { right: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">TRADICIJA OD 1905. GODINE</div>
+  <header>
+    <nav class="nav" aria-label="Glavna navigacija">
+      <a class="logo" href="#pocetna" aria-label="Koestlin naslovnica">KOESTLIN<span>OKUS TRADICIJE</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Otvori izbornik" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#pocetna">Naslovnica</a>
+        <a href="#proizvodi">Proizvodi</a>
+        <a href="#o-nama">O nama</a>
+        <a href="#novosti">Novosti</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="pocetna" aria-label="Istaknuti proizvodi">
+      <article class="slide active" style="background-image:url('https://www.koestlin.hr/img/slider/Coko-Princeza-Naslovnica.jpg')">
+        <div class="slide-content">
+          <div class="eyebrow">Mali trenuci, veliki užitak</div>
+          <h1>Slatka strana svakog dana.</h1>
+          <p>Otkrijte bogat svijet Koestlinovih keksa, vafla i omiljenih slastica.</p>
+          <a class="btn" href="#proizvodi">Istražite proizvode</a>
+        </div>
+      </article>
+      <article class="slide" style="background-image:url('https://www.koestlin.hr/img/slider/Premium-Wafers-Naslovnica.jpg')">
+        <div class="slide-content">
+          <div class="eyebrow">Pažljivo odabrani sastojci</div>
+          <h1>Hrskavi trenuci zadovoljstva.</h1>
+          <p>Upoznajte napolitanke i vafle koji spajaju bogat okus i dugogodišnju tradiciju.</p>
+          <a class="btn" href="#proizvodi">Pogledajte asortiman</a>
+        </div>
+      </article>
+      <article class="slide" style="background-image:url('https://www.koestlin.hr/img/slider/Tea-Napolitanke-Naslovnica.jpg')">
+        <div class="slide-content">
+          <div class="eyebrow">Više od stoljeća tradicije</div>
+          <h1>Tradicija koja se osjeti.</h1>
+          <p>Od 1905. godine stvaramo proizvode koji uljepšavaju svakodnevne trenutke.</p>
+          <a class="btn" href="#o-nama">Upoznajte Koestlin</a>
+        </div>
+      </article>
+      <button class="slider-arrow prev" id="prevSlide" aria-label="Prethodni slajd">‹</button>
+      <button class="slider-arrow next" id="nextSlide" aria-label="Sljedeći slajd">›</button>
+      <div class="slider-controls" aria-label="Odabir slajda">
+        <button class="dot active" aria-label="Slajd 1"></button>
+        <button class="dot" aria-label="Slajd 2"></button>
+        <button class="dot" aria-label="Slajd 3"></button>
+      </div>
+    </section>
+
+    <section class="intro" id="o-nama">
+      <div class="intro-grid">
+        <div class="intro-copy">
+          <div class="eyebrow">O nama</div>
+          <h2>Više od 120 godina slatke tradicije</h2>
+          <p>Koestlin je poznata tvornica keksa i vafla iz Bjelovara. Od osnutka 1905. godine razvija i proizvodi raznovrsne slatke i slane proizvode.</p>
+          <p>U asortimanu se nalaze keksi, čajna peciva, vafli, slani štapići, pereci i ekstrudirani proizvodi. Spoj iskustva, znanja i stalnog razvoja čini važan dio Koestlinove tradicije.</p>
+          <a class="btn" href="https://www.koestlin.hr/hr/o-nama" target="_blank" rel="noopener">Saznajte više</a>
+          <div class="stats">
+            <div class="stat"><strong>1905.</strong><span>godina osnutka</span></div>
+            <div class="stat"><strong>Bjelovar</strong><span>sjedište tvornice</span></div>
+            <div class="stat"><strong>120+</strong><span>godina tradicije</span></div>
+          </div>
+        </div>
+        <div class="intro-image" role="img" aria-label="Koestlinovi proizvodi"></div>
+      </div>
+    </section>
+
+    <section class="products" id="proizvodi">
+      <div class="section-heading">
+        <div class="eyebrow">Naš asortiman</div>
+        <h2>Pronađite svoj omiljeni okus</h2>
+        <p>Različiti proizvodi za male pauze, druženja i posebne trenutke.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-art"><span>PETIT<br>BEURRE</span></div>
+          <h3>Keksi</h3>
+          <p>Klasični keksi i omiljeni okusi za svaki dan.</p>
+          <a class="btn" href="https://www.koestlin.hr/hr/proizvodi/keksi" target="_blank" rel="noopener">Pogledaj</a>
+        </article>
+        <article class="product-card">
+          <div class="product-art"><span>WAFERS</span></div>
+          <h3>Vafli i napolitanke</h3>
+          <p>Hrskavi slojevi i bogati kremasti okusi.</p>
+          <a class="btn" href="https://www.koestlin.hr/hr/proizvodi/vafel-proizvodi" target="_blank" rel="noopener">Pogledaj</a>
+        </article>
+        <article class="product-card">
+          <div class="product-art"><span>SALTAS</span></div>
+          <h3>Slani program</h3>
+          <p>Štapići, pereci i grickalice za dijeljenje.</p>
+          <a class="btn" href="https://www.koestlin.hr/hr/proizvodi/slano-trajno-pecivo" target="_blank" rel="noopener">Pogledaj</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="facts">
+      <div class="section-heading">
+        <div class="eyebrow">Koestlin kroz brojke</div>
+        <h2>Znanje, iskustvo i kvaliteta</h2>
+        <p>Proizvodnja se razvija uz očuvanje tradicije i praćenje novih trendova.</p>
+      </div>
+      <div class="facts-grid">
+        <div class="fact"><strong>1905.</strong><p>Godina osnutka tvornice Koestlin.</p></div>
+        <div class="fact"><strong>25.000 t</strong><p>Godišnji kapacitet proizvodnje naveden na službenoj stranici.</p></div>
+        <div class="fact"><strong>5</strong><p>Proizvodnih procesa u kojima nastaju različite slastice i grickalice.</p></div>
+      </div>
+    </section>
+
+    <section class="news" id="novosti">
+      <div class="section-heading">
+        <div class="eyebrow">Budite u toku</div>
+        <h2>Novosti iz Koestlina</h2>
+        <p>Pročitajte više o događanjima, proizvodima i aktivnostima tvrtke.</p>
+      </div>
+      <div class="news-grid">
+        <a class="news-card" style="background-image:url('https://www.koestlin.hr/img/slider/saltas-cover-index.jpg')" href="https://www.koestlin.hr/hr/novosti" target="_blank" rel="noopener">
+          <div><span>Novosti</span><h3>Novosti i događanja</h3></div>
+        </a>
+        <a class="news-card" style="background-image:url('https://www.koestlin.hr/img/slider/Wafers-Naslovnica.jpg')" href="https://www.koestlin.hr/hr/brandovi/wafers" target="_blank" rel="noopener">
+          <div><span>Proizvodi</span><h3>Upoznajte naše vafle</h3></div>
+        </a>
+        <a class="news-card" style="background-image:url('https://www.koestlin.hr/img/slider/Tea-Napolitanke-Naslovnica.jpg')" href="https://www.koestlin.hr/hr/brandovi/tea-napolitanke" target="_blank" rel="noopener">
+          <div><span>Brandovi</span><h3>Tea napolitanke</h3></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="contact" id="kontakt">
+      <div class="section-heading">
+        <div class="eyebrow">Javite nam se</div>
+        <h2>Kontakt</h2>
+        <p>Za informacije o proizvodima i suradnji obratite se Koestlinu.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item"><div class="symbol">⌖</div><h3>Adresa</h3><p>Slavonska cesta 2a<br>43000 Bjelovar, Hrvatska</p></div>
+        <div class="contact-item"><div class="symbol">✉</div><h3>Prodaja</h3><a href="mailto:prodaja@koestlin.hr">prodaja@koestlin.hr</a></div>
+        <div class="contact-item"><div class="symbol">✉</div><h3>Marketing</h3><a href="mailto:marketing@koestlin.hr">marketing@koestlin.hr</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="logo">KOESTLIN<span>OKUS TRADICIJE</span></div>
+    <p>Koestlin d.d. – Tvornica keksa i vafla</p>
+    <p>Slavonska cesta 2a, 43000 Bjelovar, Hrvatska</p>
+    <p>© 2026. Koestlin. Sva prava pridržana.</p>
+  </footer>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const dots = [...document.querySelectorAll(".dot")];
+    let currentSlide = 0;
+    let slideTimer;
+
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === currentSlide));
+      dots.forEach((dot, i) => dot.classList.toggle("active", i === currentSlide));
+    }
+    function restartTimer() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => showSlide(currentSlide + 1), 5500);
+    }
+    document.getElementById("prevSlide").addEventListener("click", () => {
+      showSlide(currentSlide - 1);
+      restartTimer();
+    });
+    document.getElementById("nextSlide").addEventListener("click", () => {
+      showSlide(currentSlide + 1);
+      restartTimer();
+    });
+    dots.forEach((dot, i) => dot.addEventListener("click", () => {
+      showSlide(i);
+      restartTimer();
+    }));
+    restartTimer();
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.textContent = isOpen ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    }));
+  </script>
+</body>
+</html>
